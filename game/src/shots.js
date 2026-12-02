@@ -80,12 +80,14 @@ export function stageShot(scene, seed) {
     }
     state.gardener.x = 510;
     state.gardener.y = 350;
-    state.gardener.spray = 0.7;
-    state.gardener.sprayTarget = { x: 510, y: 375 };
+    state.gardener.spray = 3;
+    state.gardener.sprayTarget = { x: 675, y: 375 };
     state.bannerTime = 0;
     state.particles.push(
-      { x: 500, y: 340, vx: 15, vy: -42, life: 0.6, maxLife: 0.6, size: 4, color: '#c6f4ff', kind: 'water' },
-      { x: 520, y: 345, vx: -14, vy: -58, life: 0.65, maxLife: 0.65, size: 3, color: '#e5fbff', kind: 'water' },
+      { x: 557, y: 327, vx: 15, vy: -42, life: 2.7, maxLife: 2.7, size: 4, color: '#c6f4ff', kind: 'water' },
+      { x: 582, y: 316, vx: -14, vy: -58, life: 2.5, maxLife: 2.5, size: 3, color: '#e5fbff', kind: 'water' },
+      { x: 610, y: 330, vx: 9, vy: -52, life: 2.8, maxLife: 2.8, size: 4, color: '#c6f4ff', kind: 'water' },
+      { x: 637, y: 343, vx: -8, vy: -44, life: 2.6, maxLife: 2.6, size: 3, color: '#e5fbff', kind: 'water' },
     );
     return state;
   }
