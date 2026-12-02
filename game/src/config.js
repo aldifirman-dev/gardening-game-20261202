@@ -6,6 +6,8 @@ export const WATER_MAX = 48;
 export const WATER_REGEN = 0.42;
 export const SUNNY_REGEN = 0.16;
 export const WATER_COST = 1;
+export const COMBO_WINDOW = 6;
+export const COMBO_MAX = 5;
 export const PLOT_POSITIONS = [
   { x: 345, y: 260 }, { x: 510, y: 260 }, { x: 675, y: 260 }, { x: 840, y: 260 },
   { x: 345, y: 375 }, { x: 510, y: 375 }, { x: 675, y: 375 }, { x: 840, y: 375 },

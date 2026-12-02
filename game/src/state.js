@@ -1,5 +1,5 @@
 import {
-  CROPS, CROP_ORDER, DAY_SECONDS, DAYS_PER_SEASON, PLOT_POSITIONS,
+  COMBO_MAX, COMBO_WINDOW, CROPS, CROP_ORDER, DAY_SECONDS, DAYS_PER_SEASON, PLOT_POSITIONS,
   SEASONS, SUNNY_REGEN, WATER_COST, WATER_MAX, WATER_REGEN,
 } from './config.js';
 import { createRandom } from './random.js';
@@ -23,7 +23,8 @@ export function createGameState(seed = Date.now()) {
     })),
     pests: [], particles: [], floats: [], butterflies: [], clouds: [],
     rainDrops: [], nextPest: 16, pestId: 0, nextWeather: 30,
-    harvestFlash: 0, titleTime: 0, totalHarvested: 0, audio: null,
+    harvestFlash: 0, titleTime: 0, totalHarvested: 0, combo: 0, comboTime: 0,
+    bestCombo: 0, audio: null,
     actionLog: [], mouse: { x: 0, y: 0 }, lastAnnouncement: '',
   };
 }
@@ -77,9 +78,14 @@ export function harvestCrop(state, plotOrId) {
   const plot = typeof plotOrId === 'number' ? state.plots[plotOrId] : plotOrId;
   if (!plot?.crop || plot.crop.growth < CROPS[plot.crop.type].steps) return false;
   const type = plot.crop.type;
-  const value = CROPS[type].value * seasonBonus(state, type);
+  // Harvest combo: panen beruntun dalam jendela COMBO_WINDOW menaikkan
+  // pengali koin sampai COMBO_MAX. Rantai putus kalau timer habis.
+  state.combo = state.comboTime > 0 ? Math.min(state.combo + 1, COMBO_MAX) : 1;
+  state.comboTime = COMBO_WINDOW;
+  const value = CROPS[type].value * seasonBonus(state, type) * state.combo;
   state.coins += value;
   state.bestCoins = Math.max(state.bestCoins, state.coins);
+  state.bestCombo = Math.max(state.bestCombo, state.combo);
   state.harvested[type] += 1;
   state.totalHarvested += 1;
   plot.crop = null;
@@ -88,7 +94,8 @@ export function harvestCrop(state, plotOrId) {
   state.harvestFlash = 0.65;
   state.gardener.harvest = 0.55;
   addParticles(state, plot.x, plot.y - 10, CROPS[type].color, 14, 'harvest');
-  addFloat(state, plot.x, plot.y - 35, `+${value} coins`, '#fff2a1');
+  addFloat(state, plot.x, plot.y - 35, state.combo > 1 ? `+${value} coins  ×${state.combo} COMBO!` : `+${value} coins`, '#fff2a1');
+  if (state.combo === 2) setBanner(state, 'Combo ×2! Keep harvesting to raise it — up to ×5!', 2.6);
   state.actionLog.push({ type: 'harvest', plot: plot.id, cropType: type });
   return true;
 }
@@ -321,6 +328,10 @@ function updateParticles(state, dt) {
   state.gardener.harvest = Math.max(0, state.gardener.harvest - dt);
   state.harvestFlash = Math.max(0, state.harvestFlash - dt);
   state.bannerTime = Math.max(0, state.bannerTime - dt);
+  if (state.comboTime > 0) {
+    state.comboTime = Math.max(0, state.comboTime - dt);
+    if (state.comboTime === 0) state.combo = 0;
+  }
 }
 
 export function updateGame(state, dt, keys = {}) {

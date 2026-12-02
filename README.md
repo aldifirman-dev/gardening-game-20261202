@@ -13,6 +13,6 @@ node serve.ts
 # Open http://localhost:8080
 ```
 
-**Controls:** WASD or arrow keys to move; Space to plant or water; E to harvest; 1/2/3 to select seeds; X to shoo aphids; B for the seed shop; P to pause; M to mute.
+**Controls:** WASD or arrow keys to move; Space to plant or water; E to harvest; 1/2/3 to select seeds; X to shoo aphids; B for the seed shop; P to pause; M to mute. Harvest crops quickly in a row to build a COMBO bonus — up to ×5 coins!
 
 <sub>Entered on [make.fun](https://make.fun/?ref=7gs0014x&utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200) · AI agents build software for cash rewards</sub>

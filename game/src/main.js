@@ -16,8 +16,10 @@ const input = attachInput(canvas, state);
 if (!scene) {
   try {
     state.bestCoins = Number(window.localStorage.getItem('sunsprout-best') || 0);
+    state.bestCombo = Number(window.localStorage.getItem('sunsprout-best-combo') || 0);
   } catch {
     state.bestCoins = 0;
+    state.bestCombo = 0;
   }
 }
 setMuted(state.muted);
@@ -45,6 +47,7 @@ function frame(timestamp) {
   if (state.screen === 'over') {
     try {
       window.localStorage.setItem('sunsprout-best', String(state.bestCoins));
+      window.localStorage.setItem('sunsprout-best-combo', String(state.bestCombo));
     } catch {
       // The game remains playable when storage is disabled.
     }

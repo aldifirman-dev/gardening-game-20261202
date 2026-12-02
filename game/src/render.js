@@ -1,4 +1,4 @@
-import { COLORS, CROPS, CROP_ORDER, HEIGHT, SEASONS, WIDTH } from './config.js';
+import { COLORS, COMBO_WINDOW, CROPS, CROP_ORDER, HEIGHT, SEASONS, WIDTH } from './config.js';
 
 const rounded = (ctx, x, y, w, h, r, fill, stroke = null, lineWidth = 2) => {
   ctx.beginPath();
@@ -340,6 +340,14 @@ function drawHud(ctx, state) {
   text(ctx, String(state.coins).padStart(3, '0'), 640, 45, 46, '#4b452e', 900, 'center');
   text(ctx, 'COINS', 640, 78, 14, '#7c663b', 850, 'center');
   text(ctx, `BEST ${state.bestCoins}`, 640, 94, 10, '#887a58', 700, 'center');
+  if (state.combo >= 2) {
+    const frac = Math.max(0, state.comboTime / COMBO_WINDOW);
+    rounded(ctx, 866, 14, 126, 84, 18, '#ffe08a', '#b07845', 2);
+    text(ctx, `COMBO ×${state.combo}`, 929, 44, 20, '#7a4d1f', 900, 'center');
+    rounded(ctx, 880, 64, 98, 10, 5, '#e8dcc0', '#a38a62', 1);
+    rounded(ctx, 881, 65, 96 * frac, 8, 4, '#e88266');
+    text(ctx, `${Math.ceil(state.comboTime)}s left`, 929, 88, 10, '#8a6a3f', 700, 'center');
+  }
   rounded(ctx, 1000, 14, 257, 84, 18, 'rgba(255,248,222,.94)', '#806443', 2);
   text(ctx, `YEAR ${Math.floor(state.elapsed / 96) + 1}`, 1021, 39, 13, '#856548', 850);
   text(ctx, `${SEASONS[state.season].icon} ${SEASONS[state.season].name}`, 1021, 67, 20, '#4f733c', 850);
@@ -401,7 +409,7 @@ function drawHarvestPanel(ctx, state) {
 
 function drawHelp(ctx, state) {
   rounded(ctx, 234, 569, 786, 19, 8, 'rgba(55,78,45,.8)');
-  text(ctx, 'WASD / arrows move  ·  SPACE plant / water  ·  E harvest  ·  X shoo aphids  ·  1/2/3 seeds  ·  B shop  ·  P pause  ·  M mute', 627, 579, 10, '#fff4d2', 650, 'center');
+  text(ctx, 'WASD / arrows move  ·  SPACE plant / water  ·  E harvest  ·  X shoo aphids  ·  1/2/3 seeds  ·  B shop  ·  P pause  ·  M mute  ·  COMBO ×5', 627, 579, 10, '#fff4d2', 650, 'center');
   if (state.paused) {
     rounded(ctx, 474, 278, 332, 116, 25, 'rgba(48,67,44,.92)', '#fff0bd', 2);
     text(ctx, 'GARDEN RESTING', 640, 318, 24, '#fff0bd', 900, 'center');
@@ -450,7 +458,7 @@ function drawGameOver(ctx, state) {
   text(ctx, 'THE HARVEST IS IN', 640, 254, 34, '#587943', 950, 'center');
   text(ctx, `${state.coins}`, 640, 326, 64, '#57432e', 950, 'center');
   text(ctx, 'COINS EARNED', 640, 372, 15, '#977b4f', 850, 'center');
-  text(ctx, `${state.totalHarvested} crops harvested  ·  best season: ${state.bestSeason}`, 640, 417, 15, '#636148', 700, 'center');
+  text(ctx, `${state.totalHarvested} crops harvested  ·  best season: ${state.bestSeason}  ·  best combo ×${Math.max(1, state.bestCombo)}`, 640, 417, 15, '#636148', 700, 'center');
   CROP_ORDER.forEach((type, i) => {
     text(ctx, `${CROPS[type].name}: ${state.harvested[type]}`, 460 + i * 180, 455, 13, '#786346', 700, 'center');
   });
